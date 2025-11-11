@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Page</title>
+  <link rel="stylesheet" href="./login.css">
+</head>
+<body>
+  <div class="main">
+
+    <div style="display: flex; justify-content: center;">
+      <h3>Sign in</h3>
+    </div>
+
+    <div style="display: flex; justify-content: center; margin-top: 20px;">
+
+      <form id="phoneForm" style="display: flex; flex-direction: column; align-items: center; gap: 15px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <label for="phone" style="font-weight: bold;">Phone <span style="color: red;">*</span></label>
+          <input id="phone" type="text" placeholder="017xxxxxxxx"
+                 style="padding: 8px; width: 250px; border-radius: 5px; border: 1px solid #ccc;">
+        </div>
+
+        <button type="submit" style="padding: 8px 20px; border-radius: 5px; border: none; background-color: #0056A6; color: white; cursor: pointer;">
+          Login with OTP
+        </button>
+      </form>
+    </div>
+
+    <div style="display: flex; flex-direction: column; align-items: center; margin-top: 15px;">
+      <button style="padding: 8px 20px; border-radius: 5px; border: none; background-color: #007bff; color: white; cursor: pointer; margin-bottom: 10px;">
+        Login with Gmail & Password
+      </button>
+
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <a href=""><u>Create an Account</u></a>
+        <a href=""><u>Forget Password</u></a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("phoneForm");
+    const phoneInput = document.getElementById("phone");
+
+    form.addEventListener("submit", function(event) {
+      const phoneNumber = phoneInput.value.trim();
+
+      if (phoneNumber.length > 11) {
+        alert("⚠️ Please enter an 11-digit valid phone number!");
+        event.preventDefault();
+      }
+    });
+  </script>
+</body>
+</html>
